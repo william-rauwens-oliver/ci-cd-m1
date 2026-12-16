@@ -61,3 +61,42 @@ jobs:
 
       - name: Push de l'image Docker
         run: docker push "$IMAGE:$IMAGE_TAG"
+
+  notify:
+    needs: [test, e2e, build-push]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - name: Notification Google Chat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEBHOOK: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+          SUCCESS: ${{ needs.build-push.result == 'success' }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          STATUS="✅ Succès"
+          REASON=""
+
+          if [ "$SUCCESS" != "true" ]; then
+            STATUS="❌ Échec"
+            JOB=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[] | select(.conclusion == "failure")][0] // empty')
+
+            if [ -n "$JOB" ]; then
+              STEP=$(jq -r '.name + " / " + ([.steps[] | select(.conclusion == "failure")][0].name // "inconnue")' <<< "$JOB")
+              LOGS=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/$(jq -r .id <<< "$JOB")/logs" | sed -E 's/^[^ ]+Z //; s/\x1b\[[0-9;]*m//g' | grep -m1 -B 30 '##\[error\]' | tail -c 2500)
+              REASON=$(printf 'Étape en échec : %s\n```\n%s\n```' "$STEP" "$LOGS")
+            fi
+          fi
+
+          jq -n \
+            --arg status "$STATUS" \
+            --arg ref "$GITHUB_REF_NAME" \
+            --arg commit "${GITHUB_SHA:0:7} - ${COMMIT_MESSAGE:0:300}" \
+            --arg author "$GITHUB_ACTOR" \
+            --arg url "$RUN_URL" \
+            --arg reason "$REASON" \
+            '{text: "*Pipeline CI/CD : \($status)*\nBranche ou tag : \($ref)\nCommit : \($commit)\nAuteur : \($author)\n\($url)\n\($reason)"}' |
+            curl --fail --silent --show-error -H 'Content-Type: application/json; charset=UTF-8' -d @- "$WEBHOOK"
