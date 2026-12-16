@@ -21,3 +21,18 @@ jobs:
 
       - name: Exécution des tests
         run: npm test
+
+  e2e:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v7
+
+      - name: Exécution des tests de bout en bout
+        uses: cypress-io/github-action@v7
+        with:
+          start: npm start
+          wait-on: 'http://localhost:3000'
