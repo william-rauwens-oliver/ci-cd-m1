@@ -22,7 +22,7 @@ Ils sont dans le dossier `k8s/`.
 
 | Fichier | Objet Kubernetes | Rôle |
 |---|---|---|
-| `deployment.yaml` | Deployment | Lance 2 copies de l'image `ghcr.io/william-rauwens-oliver/ci-cd-m1:v1.0.1` et les relance si elles s'arrêtent |
+| `deployment.yaml` | Deployment | Lance 2 copies de l'image `ghcr.io/william-rauwens-oliver/ci-cd-m1:v1.0.2` et les relance si elles s'arrêtent |
 | `service.yaml` | Service | Donne une adresse fixe dans le cluster aux 2 copies et répartit les requêtes entre elles |
 | `ingress.yaml` | Ingress | Rend l'application accessible depuis l'extérieur du cluster, à l'adresse `http://ci-cd-m1.localhost:8081` |
 
@@ -56,10 +56,10 @@ La réponse attendue est `{"message":"Projet CI/CD M1","environment":"production
 
 ## Passer à une nouvelle version
 
-Après un nouveau tag, la pipeline publie une nouvelle image. Pour la déployer, il faut changer l'image du Deployment, par exemple pour `v1.0.2` :
+Après un nouveau tag, la pipeline publie une nouvelle image. Pour la déployer, il faut changer l'image du Deployment, par exemple pour `v1.0.3` :
 
 ```bash
-kubectl set image deployment/ci-cd-m1 api=ghcr.io/william-rauwens-oliver/ci-cd-m1:v1.0.2
+kubectl set image deployment/ci-cd-m1 api=ghcr.io/william-rauwens-oliver/ci-cd-m1:v1.0.3
 ```
 
 Kubernetes remplace alors les copies une par une, sans couper l'application.

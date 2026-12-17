@@ -19,7 +19,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: api
-          image: ghcr.io/william-rauwens-oliver/ci-cd-m1:v1.0.1
+          image: ghcr.io/william-rauwens-oliver/ci-cd-m1:v1.0.2
           ports:
             - containerPort: 3000
           readinessProbe:
