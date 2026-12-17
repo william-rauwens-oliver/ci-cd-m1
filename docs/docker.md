@@ -38,8 +38,8 @@ L'API répond alors sur http://localhost:3000, avec `environment` à `developmen
 docker pull ghcr.io/william-rauwens-oliver/ci-cd-m1:dev
 ```
 
-Les images sont construites par GitHub Actions pour les processeurs Intel et AMD (`linux/amd64`). Sur un Mac à puce Apple, il faut le préciser :
+Les images sont construites par GitHub Actions pour les processeurs Intel/AMD (`linux/amd64`) et ARM (`linux/arm64`, les puces Apple). Docker choisit tout seul la bonne version :
 
 ```bash
-docker run --rm --platform linux/amd64 -p 3000:3000 ghcr.io/william-rauwens-oliver/ci-cd-m1:dev
+docker run --rm -p 3000:3000 ghcr.io/william-rauwens-oliver/ci-cd-m1:dev
 ```

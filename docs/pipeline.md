@@ -42,9 +42,11 @@ Chaque job tourne sur une machine Linux fournie par GitHub (`ubuntu-latest`) ave
 | Étape | Commande | Rôle |
 |---|---|---|
 | Récupération du code | `actions/checkout` | Copie le dépôt sur la machine |
-| Build de l'image Docker | `docker build --target …` | Construit l'image de développement ou de production |
+| Émulation des processeurs ARM | `docker/setup-qemu-action` | Permet à la machine Intel de GitHub de construire aussi pour les processeurs ARM |
+| Préparation de Buildx | `docker/setup-buildx-action` | Installe Buildx, qui construit une image pour plusieurs processeurs |
+| Build de l'image Docker | `docker buildx build --platform linux/amd64,linux/arm64 --target …` | Construit l'image de développement ou de production, pour les processeurs Intel/AMD et ARM (puces Apple) |
 | Connexion à GHCR | `docker login ghcr.io` | Se connecte au registre avec le `GITHUB_TOKEN` fourni par GitHub |
-| Push de l'image Docker | `docker push` | Publie l'image sur GHCR |
+| Push de l'image Docker | `docker buildx build --push …` | Publie l'image sur GHCR, en reprenant le build précédent depuis le cache |
 
 L'image construite dépend de ce qui a lancé la pipeline :
 
