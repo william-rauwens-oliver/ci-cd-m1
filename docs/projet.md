@@ -21,6 +21,7 @@ ci-cd-m1/
 ├── cypress.config.js             La configuration de Cypress
 ├── Dockerfile                    La recette des images de développement et de production
 ├── .dockerignore                 Les fichiers exclus des images
+├── k8s/                          Les fichiers de déploiement Kubernetes
 ├── docs/                         Cette documentation
 ├── package.json                  Les dépendances et les commandes npm
 └── package-lock.json             Les versions exactes des dépendances

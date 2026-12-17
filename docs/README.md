@@ -9,6 +9,7 @@ Ce projet met en place une pipeline CI/CD avec GitHub Actions autour d'une petit
 3. [Les tests](tests.md) : les tests d'intégration et les tests de bout en bout
 4. [Docker](docker.md) : les images de développement et de production
 5. [La pipeline](pipeline.md) : ce que fait GitHub Actions à chaque push
+6. [Kubernetes](kubernetes.md) : le déploiement de l'image sur un cluster Kubernetes local (bonus)
 
 ## Avancement
 
@@ -19,4 +20,5 @@ Ce projet met en place une pipeline CI/CD avec GitHub Actions autour d'une petit
 | Build de l'image Docker, de développement ou de production | Fait |
 | Push de l'image sur GHCR | Fait |
 | Notification Google Chat | Fait |
-| Déploiement Kubernetes (bonus) | Non traité |
+| Déploiement Kubernetes (bonus) : deployment, service, ingress | Fait, sur un cluster local |
+| Mise à jour automatique de l'image dans le cluster (bonus) | Non traité : GitHub ne peut pas joindre un cluster sur un Mac |

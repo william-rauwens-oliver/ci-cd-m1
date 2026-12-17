@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ci-cd-m1
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: ci-cd-m1.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ci-cd-m1
+                port:
+                  number: 80
