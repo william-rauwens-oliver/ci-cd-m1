@@ -13,7 +13,7 @@ test('GET / répond avec le message du projet', async () => {
   const response = await request(app).get('/');
 
   assert.equal(response.status, 200);
-  assert.equal(response.body.message, 'Projet CI/CD M1');
+  assert.equal(response.body.message, 'Message cassé');
 });
 
 test('une route inconnue répond 404', async () => {
