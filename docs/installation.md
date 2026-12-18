@@ -61,12 +61,27 @@ CYPRESS_baseUrl=http://localhost:3100 npm run test:e2e
 
 Voir [Les tests](tests.md) pour le détail.
 
+## Lancer les vérifications de la pipeline
+
+Analyse du code avec ESLint :
+
+```bash
+npm run lint
+```
+
+Recherche de failles dans les dépendances :
+
+```bash
+npm audit --audit-level=high
+```
+
 ## Commandes npm
 
 | Commande | Rôle |
 |---|---|
 | `npm start` | Démarre l'API |
 | `npm run dev` | Démarre l'API et la relance à chaque modification |
+| `npm run lint` | Analyse le code avec ESLint |
 | `npm test` | Lance les tests d'intégration |
 | `npm run test:e2e` | Lance les tests de bout en bout (le serveur doit tourner) |
 

@@ -22,3 +22,9 @@ Ce projet met en place une pipeline CI/CD avec GitHub Actions autour d'une petit
 | Notification Google Chat | Fait |
 | Déploiement Kubernetes (bonus) : deployment, service, ingress | Fait, sur un cluster local |
 | Mise à jour automatique de l'image dans le cluster (bonus) | Non traité : GitHub ne peut pas joindre un cluster sur un Mac |
+
+## Ajouts
+
+| Ajout | État |
+|---|---|
+| Barrières de qualité : Gitleaks, ESLint, `npm audit` | Fait |

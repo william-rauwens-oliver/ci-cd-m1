@@ -19,6 +19,7 @@ ci-cd-m1/
 ├── cypress/
 │   └── e2e/api.cy.js             Les tests de bout en bout
 ├── cypress.config.js             La configuration de Cypress
+├── eslint.config.js              La configuration d'ESLint
 ├── Dockerfile                    La recette des images de développement et de production
 ├── .dockerignore                 Les fichiers exclus des images
 ├── k8s/                          Les fichiers de déploiement Kubernetes
@@ -59,3 +60,6 @@ Les tests importent seulement `app.js` : ils interrogent l'application sans ouvr
 | `express` | Application | Le serveur web |
 | `supertest` | Développement | Envoie des requêtes à l'application pendant les tests d'intégration |
 | `cypress` | Développement | Lance les tests de bout en bout |
+| `eslint` | Développement | Analyse le code |
+| `@eslint/js` | Développement | Les règles recommandées d'ESLint |
+| `globals` | Développement | Les variables globales de Node.js et de Cypress, connues d'ESLint |

@@ -12,15 +12,53 @@ Elle démarre automatiquement :
 ## Jobs
 
 ```
-test ──→ e2e ──→ build-push
-  └───────┴──────────┴──→ notify (toujours)
+gitleaks ─┐
+lint ─────┼──→ test ──→ e2e ──→ build-push
+audit ────┘
+        tous ──────────────────────────────→ notify (toujours)
 ```
 
+- `gitleaks`, `lint` et `audit` sont les vérifications rapides : elles tournent en même temps, au début.
+- `test` attend qu'elles aient toutes réussi.
 - `e2e` attend que `test` ait réussi.
-- `build-push` attend que `test` et `e2e` aient réussi : si un test échoue, aucune image n'est construite ni publiée.
-- `notify` attend les trois autres et s'exécute toujours (`if: always()`), en cas de succès comme d'échec.
+- `build-push` attend que tous les jobs précédents aient réussi : si une vérification ou un test échoue, aucune image n'est construite ni publiée.
+- `notify` attend tous les autres et s'exécute toujours (`if: always()`), en cas de succès comme d'échec.
 
 Chaque job tourne sur une machine Linux fournie par GitHub (`ubuntu-latest`) avec le moins de droits possible : lire le code, plus publier des packages pour `build-push` et lire les exécutions pour `notify`.
+
+## Les barrières de qualité
+
+Chaque barrière arrête la pipeline si sa condition n'est pas remplie.
+
+| Job | Outil | Bloque la pipeline si… |
+|---|---|---|
+| `gitleaks` | [Gitleaks](https://github.com/gitleaks/gitleaks) | Un secret (mot de passe, clé, token, webhook) se trouve dans le code ou dans l'historique git |
+| `lint` | [ESLint](https://eslint.org/) | Le code contient une erreur probable, comme une variable inconnue ou inutilisée |
+| `audit` | `npm audit` | Une dépendance a une faille de sécurité connue de gravité haute ou critique |
+| `test` | Testeur de Node.js | Un test d'intégration échoue |
+| `e2e` | Cypress | Un test de bout en bout échoue |
+
+### Job `gitleaks`
+
+| Étape | Commande | Rôle |
+|---|---|---|
+| Récupération du code et de tout l'historique | `actions/checkout` avec `fetch-depth: 0` | Copie le dépôt avec tous ses commits, pas seulement le dernier |
+| Recherche de secrets | `docker run … ghcr.io/gitleaks/gitleaks git …` | Parcourt tous les commits. `--redact` masque les secrets trouvés dans les logs. |
+
+### Job `lint`
+
+| Étape | Commande | Rôle |
+|---|---|---|
+| Récupération du code | `actions/checkout` | Copie le dépôt sur la machine |
+| Installation des dépendances | `npm ci` | Installe ESLint et ses réglages |
+| Analyse du code avec ESLint | `npm run lint` | Applique les règles de `eslint.config.js` à tout le projet |
+
+### Job `audit`
+
+| Étape | Commande | Rôle |
+|---|---|---|
+| Récupération du code | `actions/checkout` | Copie le dépôt sur la machine |
+| Recherche de failles dans les dépendances | `npm audit --audit-level=high` | Compare les versions de `package-lock.json` à la base des failles connues. Une faille faible ou moyenne est affichée sans bloquer. |
 
 ### Job `test`
 
