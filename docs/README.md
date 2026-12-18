@@ -10,6 +10,7 @@ Ce projet met en place une pipeline CI/CD avec GitHub Actions autour d'une petit
 4. [Docker](docker.md) : les images de développement et de production
 5. [La pipeline](pipeline.md) : ce que fait GitHub Actions à chaque push
 6. [Kubernetes](kubernetes.md) : le déploiement de l'image sur un cluster Kubernetes local (bonus)
+7. [Monitoring](monitoring.md) : la surveillance du cluster avec Prometheus et Grafana
 
 ## Avancement
 
@@ -28,3 +29,4 @@ Ce projet met en place une pipeline CI/CD avec GitHub Actions autour d'une petit
 | Ajout | État |
 |---|---|
 | Barrières de qualité : Gitleaks, ESLint, `npm audit` | Fait |
+| Monitoring avec Prometheus et Grafana | Fait, sur le cluster local |

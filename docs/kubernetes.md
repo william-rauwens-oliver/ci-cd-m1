@@ -66,6 +66,10 @@ Kubernetes remplace alors les copies une par une, sans couper l'application.
 
 Cette étape n'est pas faite par la pipeline : les machines de GitHub ne peuvent pas joindre un cluster qui tourne sur un Mac. Il faudrait pour cela un cluster accessible depuis Internet.
 
+## Surveiller
+
+Prometheus et Grafana surveillent le cluster : voir [Monitoring](monitoring.md).
+
 ## Arrêter et supprimer
 
 ```bash
